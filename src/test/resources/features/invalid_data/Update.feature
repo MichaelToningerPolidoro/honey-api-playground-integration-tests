@@ -14,18 +14,18 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateExistingNickname |
       | email    | {STORAGE}updateOwnerEmail       |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file register.json changing data
       | nickName | {STORAGE}updateTargetNickname |
       | email    | {STORAGE}updateTargetEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}updateTargetEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -34,7 +34,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | nickName | {STORAGE}updateExistingNickname |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                        |
@@ -47,7 +47,7 @@ Feature: invalid data update service
       | Content-Type | application/json |
       | loginToken   | invalid-login-token |
     And add body from json file update.json
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 401
     And validate response body
       | message | {STRING}Invalid login token |
@@ -63,12 +63,12 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -77,7 +77,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | nickName | 123 invalid nickname |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                                                                      |
@@ -94,12 +94,12 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -108,7 +108,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | hobbies[0] | Non existent hobby |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | message | {STRING}Some hobby is invalid or duplicated! Please check the resource below to see all available options |
@@ -124,12 +124,12 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -138,7 +138,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | programmingTime | Non existent programming time |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | message | {STRING}The programming time option is invalid! Please check the resource below to see all available options |
@@ -154,12 +154,12 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -168,7 +168,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData.country | Non existent country |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | message           | {STRING}The country is invalid! Please check the resource below to see all available options |
@@ -186,11 +186,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -198,7 +198,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | nickName | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName |
@@ -215,11 +215,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -227,7 +227,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | nickName | updateNicknameMoreThanThirtyTwoCharacters |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName |
@@ -244,11 +244,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -256,7 +256,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | name | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name |
@@ -273,11 +273,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -285,7 +285,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | name | This name has more than sixty four characters and should be rejected by validation |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name |
@@ -302,11 +302,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -314,7 +314,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | name | Joaquim123 |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name                                        |
@@ -331,11 +331,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -343,7 +343,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | password | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password |
@@ -360,11 +360,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -372,7 +372,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | password | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password |
@@ -389,11 +389,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -401,7 +401,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | password | password with spaces |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field | {STRING}password |
@@ -417,11 +417,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -429,7 +429,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | programmingTime | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}programmingTime |
@@ -446,11 +446,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -458,7 +458,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | programmingTime | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}programmingTime |
@@ -475,11 +475,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -487,7 +487,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData |
@@ -504,11 +504,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -516,7 +516,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData.date | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field | {STRING}bornData.date |
@@ -532,11 +532,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -544,7 +544,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData.date | 2999-12-31 |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.date                                                                          |
@@ -561,11 +561,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -573,7 +573,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData.country | {NULL} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.country |
@@ -590,11 +590,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -602,7 +602,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | bornData.country | This country name has more than forty-eight characters and fails |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.country |
@@ -619,11 +619,11 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
@@ -631,7 +631,7 @@ Feature: invalid data update service
       | loginToken | {STORAGE}loginTokenVar |
     And add body from json file update.json changing data
       | hobbies | {EMPTY_LIST} |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}hobbies |
@@ -648,23 +648,23 @@ Feature: invalid data update service
     And add body from json file register.json changing data
       | nickName | {STORAGE}updateUserNickname |
       | email    | {STORAGE}updateUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
     Given add body from json file login.json changing data
       | email | {STORAGE}updateUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | loginTokenVar | token |
     Given add headers
       | loginToken | {STORAGE}loginTokenVar |
-    When send a get to http://localhost:8080/v1/hobbies
+    When send a get to /v1/hobbies
     Then validate response status equals 200
     And save response data
       | varHobbies | hobbies |
     And add body from json file update.json changing data
       | hobbies | {STORAGE}varHobbies |
-    When send a patch to http://localhost:8080/v1/user
+    When send a patch to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}hobbies |

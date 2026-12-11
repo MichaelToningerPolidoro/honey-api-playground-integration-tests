@@ -15,14 +15,14 @@ Feature: User lifecycle
     And add body from json file <registerRequestBody> changing data
       | nickName | {STORAGE}userNickname |
       | email    | {STORAGE}userEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     # Login
     Given remove body
     And add body from json file <loginRequestBody> changing data
       | email | {STORAGE}userEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And validate response body
       | token.length() > 0               | {BOOLEAN}true |
@@ -34,7 +34,7 @@ Feature: User lifecycle
     Given remove body
     And add headers
       | loginToken | {STORAGE}loginTokenVar |
-    And send a get to http://localhost:8080/v1/user
+    And send a get to /v1/user
     Then validate response status equals 200
     And validate response body
       | nickname != null                                                       | {BOOLEAN}true |
@@ -51,11 +51,11 @@ Feature: User lifecycle
     # Update user data
     Given add body from json file <updateRequestBody> changing data
       | nickName | {STORAGE}updateNickname |
-    And send a patch to http://localhost:8080/v1/user
+    And send a patch to /v1/user
     Then validate response status equals 204
 
     # Check if data is rightly updated
-    And send a get to http://localhost:8080/v1/user
+    And send a get to /v1/user
     Then validate response status equals 200
     And validate response body
       | nickname != null                                                     | {BOOLEAN}true |
@@ -70,11 +70,11 @@ Feature: User lifecycle
       | hobbies.containsAll('Ride a bicycle', 'Programming', 'Watch series') | {BOOLEAN}true |
 
     # Delete user
-    And send a delete to http://localhost:8080/v1/user
+    And send a delete to /v1/user
     Then validate response status equals 204
 
     # Retrieve data again to check that user doesn't exists anymore
-    And send a get to http://localhost:8080/v1/user
+    And send a get to /v1/user
     Then validate response status equals 404
     And validate response body
       | message | {STRING}User not found |

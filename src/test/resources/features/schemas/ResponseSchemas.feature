@@ -16,12 +16,12 @@ Feature: Response schemas
     And add body from json file register.json changing data
       | nickName | {STORAGE}schemaLoginNickname |
       | email    | {STORAGE}schemaLoginEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}schemaLoginEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And validate response body against schema "login-response-schema.json"
 
@@ -33,12 +33,12 @@ Feature: Response schemas
     And add body from json file register.json changing data
       | nickName | {STORAGE}schemaUserNickname |
       | email    | {STORAGE}schemaUserEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email | {STORAGE}schemaUserEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 200
     And save response data
       | schemaLoginToken | token |
@@ -46,7 +46,7 @@ Feature: Response schemas
     Given remove body
     And add headers
       | loginToken | {STORAGE}schemaLoginToken |
-    When send a get to http://localhost:8080/v1/user
+    When send a get to /v1/user
     Then validate response status equals 200
     And validate response body against schema "user-response-schema.json"
 
@@ -54,7 +54,7 @@ Feature: Response schemas
   Scenario: Validate the validation error response schema
     Given add body from json file login.json changing data
       | email | {STRING}invalid-email |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body against schema "validation-error-schema.json"
 
@@ -67,15 +67,15 @@ Feature: Response schemas
 
     Examples:
       | endpoint                              | schema                                             |
-      | http://localhost:8080/v1/countries     | countries-response-schema.json                     |
-      | http://localhost:8080/v1/hobbies       | hobbies-response-schema.json                       |
-      | http://localhost:8080/v1/programming-time-options | programming-time-options-response-schema.json |
+      | /v1/countries     | countries-response-schema.json                     |
+      | /v1/hobbies       | hobbies-response-schema.json                       |
+      | /v1/programming-time-options | programming-time-options-response-schema.json |
 
   @messageErrorResponseSchema
   Scenario: Validate the message error response schema
     Given add headers
       | loginToken | invalid-login-token |
-    When send a get to http://localhost:8080/v1/user
+    When send a get to /v1/user
     Then validate response status equals 401
     And validate response body against schema "message-error-schema.json"
 
@@ -85,6 +85,6 @@ Feature: Response schemas
       | nickName         | schemaInvalidCountry             |
       | email            | schema-invalid-country@test.com  |
       | bornData.country | Non existent country             |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body against schema "item-not-registered-error-schema.json"

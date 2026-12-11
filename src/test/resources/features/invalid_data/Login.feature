@@ -10,7 +10,7 @@ Feature: invalid data login service
       | Content-Type | application/json |
     And add body from json file login.json changing data
       | email | {STORAGE}loginEmail |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 404
     And validate response body
       | message | {STRING}User not found |
@@ -26,13 +26,13 @@ Feature: invalid data login service
     And add body from json file register.json changing data
       | nickName | {STORAGE}loginNickname |
       | email    | {STORAGE}loginEmail    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file login.json changing data
       | email    | {STORAGE}loginEmail |
       | password | wrong-password |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 401
     And validate response body
       | message | {STRING}Invalid user credentials |
@@ -44,7 +44,7 @@ Feature: invalid data login service
       | Content-Type | application/json |
     And add body from json file login.json changing data
       | email | {NULL} |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email |
@@ -58,7 +58,7 @@ Feature: invalid data login service
     And add body from json file login.json changing data
       | email    | login-null-password@test.com |
       | password | {NULL} |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password |
@@ -71,7 +71,7 @@ Feature: invalid data login service
       | Content-Type | application/json |
     And add body from json file login.json changing data
       | email | login-invalid-email |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email                       |
@@ -84,7 +84,7 @@ Feature: invalid data login service
       | Content-Type | application/json |
     And add body from json file login.json changing data
       | email | login-email-with-more-than-sixty-four-characters-for-testing@test.com |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email |
@@ -98,7 +98,7 @@ Feature: invalid data login service
     And add body from json file login.json changing data
       | email    | login-long-password@test.com |
       | password | This password has more than sixty-four characters and should fail validation |
-    When send a post to http://localhost:8080/v1/login
+    When send a post to /v1/login
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password |

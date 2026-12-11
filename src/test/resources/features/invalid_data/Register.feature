@@ -13,13 +13,13 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | {STORAGE}existingEmailFirstNickname |
       | email    | {STORAGE}existingEmail              |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file register.json changing data
       | nickName | {STORAGE}existingEmailSecondNickname |
       | email    | {STORAGE}existingEmail              |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email                           |
@@ -37,13 +37,13 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | {STORAGE}existingNickname          |
       | email    | {STORAGE}existingNicknameFirstEmail |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 201
 
     Given add body from json file register.json changing data
       | nickName | {STORAGE}existingNickname           |
       | email    | {STORAGE}existingNicknameSecondEmail |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                        |
@@ -58,7 +58,7 @@ Feature: invalid data register service
       | nickName   | registerNonExistentHobby             |
       | email      | register-non-existent-hobby@test.com |
       | hobbies[0] | Non existent hobby                   |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | message | {STRING}Some hobby is invalid or duplicated! Please check the resource below to see all available options |
@@ -72,7 +72,7 @@ Feature: invalid data register service
       | nickName        | NonExistentProgrammingTime             |
       | email           | non-existent-programming-time@test.com |
       | programmingTime | Non existent programming time          |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | message | {STRING}The programming time option is invalid! Please check the resource below to see all available options |
@@ -86,7 +86,7 @@ Feature: invalid data register service
       | nickName         | registerNonExistentCountry             |
       | email            | register-non-existent-country@test.com |
       | bornData.country | Non existent country                   |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | message           | {STRING}The country is invalid! Please check the resource below to see all available options |
@@ -102,7 +102,7 @@ Feature: invalid data register service
       | nickName      | registerFutureBirthdate            |
       | email         | register-future-birthdate@test.com |
       | bornData.date | 2999-12-31                         |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.date                                                                          |
@@ -116,7 +116,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | registerInvalidEmail   |
       | email    | register-invalid-email |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email                       |
@@ -131,7 +131,7 @@ Feature: invalid data register service
       | nickName | registerInvalidPassword            |
       | email    | register-invalid-password@test.com |
       | password | password with spaces               |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field | {STRING}password |
@@ -144,7 +144,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | registerNicknameMoreThanThirtyTwoCharacters |
       | email    | register-long-nickname@test.com             |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                               |
@@ -158,7 +158,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | registerLongEmail                                                        |
       | email    | register-email-with-more-than-sixty-four-characters-for-testing@test.com |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email                               |
@@ -172,7 +172,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | {NULL}                           |
       | email    | register-blank-nickname@test.com |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                             |
@@ -186,7 +186,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | 123 invalid nickname               |
       | email    | register-invalid-nickname@test.com |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}nickName                                                                      |
@@ -201,7 +201,7 @@ Feature: invalid data register service
       | nickName | registerBlankName            |
       | email    | register-blank-name@test.com |
       | name     | {NULL}                       |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name                             |
@@ -216,7 +216,7 @@ Feature: invalid data register service
       | nickName | registerLongName                                                      |
       | email    | register-long-name@test.com                                           |
       | name     | ThisNameHasMoreThanSixtyFourCharactersAndShouldBeRejectedByValidation |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name                               |
@@ -231,7 +231,7 @@ Feature: invalid data register service
       | nickName | registerInvalidName            |
       | email    | register-invalid-name@test.com |
       | name     | Joaquim123                     |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}name                                        |
@@ -245,7 +245,7 @@ Feature: invalid data register service
     And add body from json file register.json changing data
       | nickName | registerBlankEmail |
       | email    | {NULL}             |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}email                             |
@@ -260,7 +260,7 @@ Feature: invalid data register service
       | nickName | registerBlankPassword            |
       | email    | register-blank-password@test.com |
       | password | {NULL}                           |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password                             |
@@ -275,7 +275,7 @@ Feature: invalid data register service
       | nickName | registerLongPassword                                              |
       | email    | register-long-password@test.com                                   |
       | password | ThisPasswordHasMoreThanSixtyFourCharactersAndShouldFailValidation |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}password                               |
@@ -290,7 +290,7 @@ Feature: invalid data register service
       | nickName        | registerBlankProgrammingTime             |
       | email           | register-blank-programming-time@test.com |
       | programmingTime | {BLANK_STRING}                           |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}programmingTime                             |
@@ -305,7 +305,7 @@ Feature: invalid data register service
       | nickName        | registerLongProgrammingTime                                                                                                                                                                                                                                          |
       | email           | register-long-programming-time@test.com                                                                                                                                                                                                                              |
       | programmingTime | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}programmingTime                                |
@@ -320,7 +320,7 @@ Feature: invalid data register service
       | nickName | registerNullBornData             |
       | email    | register-null-born-data@test.com |
       | bornData | {NULL}                           |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData                    |
@@ -335,7 +335,7 @@ Feature: invalid data register service
       | nickName      | registerBlankBirthdate            |
       | email         | register-blank-birthdate@test.com |
       | bornData.date | {BLANK_STRING}                    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field | {STRING}bornData.date |
@@ -349,7 +349,7 @@ Feature: invalid data register service
       | nickName      | registerWrongBirthdateFormat             |
       | email         | register-wrong-birthdate-format@test.com |
       | bornData.date | 123x-12-31                               |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.date                                                                          |
@@ -364,7 +364,7 @@ Feature: invalid data register service
       | nickName      | registerLongBirthdate            |
       | email         | register-long-birthdate@test.com |
       | bornData.date | 1234-11-010                      |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | any {it.field == 'bornData.date'}                        | {BOOLEAN}true |
@@ -379,7 +379,7 @@ Feature: invalid data register service
       | nickName      | registerLongBirthdate            |
       | email         | register-long-birthdate@test.com |
       | bornData.date | 9999-12-31                       |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.date                                                                          |
@@ -394,7 +394,7 @@ Feature: invalid data register service
       | nickName         | registerBlankCountry            |
       | email            | register-blank-country@test.com |
       | bornData.country | {BLANK_STRING}                  |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.country                    |
@@ -409,7 +409,7 @@ Feature: invalid data register service
       | nickName         | registerLongCountry                                              |
       | email            | register-long-country@test.com                                   |
       | bornData.country | This country name has more than forty-eight characters and fails |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}bornData.country                      |
@@ -424,7 +424,7 @@ Feature: invalid data register service
       | nickName | registerEmptyHobbies            |
       | email    | register-empty-hobbies@test.com |
       | hobbies  | {EMPTY_LIST}                    |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}hobbies                             |
@@ -435,7 +435,7 @@ Feature: invalid data register service
     Given add authorization header
     And add headers
       | Content-Type | application/json |
-    When send a get to http://localhost:8080/v1/hobbies
+    When send a get to /v1/hobbies
     Then validate response status equals 200
     And save response data
       | varHobbies | hobbies |
@@ -443,7 +443,7 @@ Feature: invalid data register service
       | nickName | registerMoreThanThreeHobbies          |
       | email    | registerMoreThanThreeHobbies@test.com |
       | hobbies  | {STORAGE}varHobbies                   |
-    When send a post to http://localhost:8080/v1/user
+    When send a post to /v1/user
     Then validate response status equals 400
     And validate response body
       | [0].field   | {STRING}hobbies                           |
