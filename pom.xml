@@ -13,10 +13,9 @@
         <maven.compiler.target>24</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <cucumber.java.version>8.0.4</cucumber.java.version>
+        <cucumber.java.version>8.1.0</cucumber.java.version>
         <junit-suit.version>6.1.3</junit-suit.version>
-        <jackson.version>2.22.3</jackson.version>
-        <rest-assured.version>6.0.1</rest-assured.version>
+        <rest-assured.version>7.0.0</rest-assured.version>
         <json-path.version>3.0.0</json-path.version>
         <commons-io.version>2.22.0</commons-io.version>
 
@@ -25,7 +24,6 @@
     <developers>
         <developer>
             <name>Michael Toninger Polidoro</name>
-            <email>michaeltp.2012@hotmail.com</email>
         </developer>
     </developers>
 
@@ -50,18 +48,6 @@
         </dependency>
 
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>${jackson.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jdk8</artifactId>
-            <version>${jackson.version}</version>
-        </dependency>
-
-        <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
             <version>${rest-assured.version}</version>
@@ -70,6 +56,12 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
+            <version>${rest-assured.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-path-gpath</artifactId>
             <version>${rest-assured.version}</version>
         </dependency>
 
