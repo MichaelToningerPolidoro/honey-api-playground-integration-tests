@@ -34,7 +34,7 @@ Before running the tests, you must:
 3. Make sure the API is available at `http://localhost:8080`.
 4. Find the values for the `username` and `password` variables in the [HTTP Basic Authentication section of the API documentation](https://github.com/MichaelToningerPolidoro/honey-api-playground/blob/main/docs/api.md#http-basic-authentication).
 
-The tests currently use the local URL `http://localhost:8080` directly in the `.feature` files.
+The tests use relative endpoints in the `.feature` files. The API base URL is configured through `api_base_url` and defaults to `http://localhost:8080`.
 
 ## 4. Running the tests
 
@@ -106,6 +106,7 @@ The following environment variables can be used to configure the tests:
 | --- | --- | --- | --- |
 | `username` | Yes | Username used for HTTP Basic authentication. The local value is available in the [API documentation](https://github.com/MichaelToningerPolidoro/honey-api-playground/blob/main/docs/api.md#http-basic-authentication). | — |
 | `password` | Yes | Password used for HTTP Basic authentication. The local value is available in the [API documentation](https://github.com/MichaelToningerPolidoro/honey-api-playground/blob/main/docs/api.md#http-basic-authentication). | — |
+| `api_base_url` | No | Base URL of the API tested by the suite. | `http://localhost:8080` |
 | `parallel_scenarios_count` | No | Number of scenarios to execute in parallel. | `1` |
 | `cache_request_bodies` | No | Enables the JSON request body cache when set to `true`. | `false` |
 
@@ -114,6 +115,7 @@ PowerShell example:
 ```powershell
 $env:username = "your-username"
 $env:password = "your-password"
+$env:api_base_url = "http://localhost:8080"
 $env:parallel_scenarios_count = "4"
 $env:cache_request_bodies = "true"
 ```
